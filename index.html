@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', cursive;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* 💖 BACKGROUND SLIDESHOW */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("img1.jpg") center/cover no-repeat;
+    animation: bgSlide 10s infinite;
+    z-index: -1;
+    filter: blur(3px) brightness(0.6);
+}
+
+@keyframes bgSlide {
+    0% { background-image: url("img1.jpg"); }
+    50% { background-image: url("img2.jpg"); }
+    100% { background-image: url("img1.jpg"); }
+}
+
+.container {
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 90%;
+}
+
+p {
+    white-space: pre-line;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* YES BUTTON */
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+/* NO BUTTON */
+#noBtn {
+    background: #ccc;
+    position: relative;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 300px;
+}
+
+.modal img {
+    width: 100%;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+    <source src="sang-rahiyo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h2>I'm Sorry ❤️</h2>
+
+    <p>
+I am really sorry for what I said. I didn’t mean it… I don’t know what happened. I feel really guilty for what I did.
+
+Mujhe pehle mana nahi karna chahiye tha ticket ke liye...
+
+I am really sorry… can you please forgive me this time?
+    </p>
+
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<!-- YES MODAL -->
+<div class="modal" id="yesModal">
+    <div class="modal-content">
+        
+        <!-- 💖 ADD YOUR GIF HERE -->
+        <img src="sorry.gif" alt="cute gif">
+
+        <p>thnq ❤️ text me once if thoda gussa shant hua</p>
+
+        <button onclick="closeModal('yesModal')">Close</button>
+    </div>
+</div>
+
+<!-- NO MODAL -->
+<div class="modal" id="noModal">
+    <div class="modal-content">
+        <p>Please don’t say no 😭</p>
+        <button onclick="closeModal('noModal')">Close</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+
+// ▶️ play music on first click
+document.body.addEventListener("click", () => {
+    music.play();
+}, { once: true });
+
+// 😈 smarter escape (stays inside screen)
+noBtn.addEventListener("mouseenter", () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// fallback click
+noBtn.addEventListener("click", () => {
+    document.getElementById("noModal").style.display = "flex";
+});
+
+document.getElementById("yesBtn").onclick = () => {
+    document.getElementById("yesModal").style.display = "flex";
+};
+
+function closeModal(id){
+    document.getElementById(id).style.display = "none";
+}
+</script>
+
+</body>
+</html>
